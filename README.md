@@ -47,7 +47,7 @@ npm run dev
 
 - Vercel の関数は東京リージョン（`vercel.json` の `regions: ["hnd1"]`）で動かす。同意画面とプライバシーポリシーの説明と合わせるため、変えないこと。
 - Supabase のプロジェクトは東京リージョン（Northeast Asia (Tokyo)）で作る。
-- `supabase/migrations` を順に当てる。`0002_schedule_purge.sql` で、保存期間を過ぎたデータを毎日削除するジョブ（pg_cron）が登録される。登録できたかは `select * from cron.job;` で確かめる。
+- `supabase/migrations` を順に当てる。`0002_schedule_purge.sql` で、保存期間を過ぎたデータを毎日削除するジョブ（pg_cron）が登録される。登録できたかは `select * from cron.job;` で確かめる。`0003_grants.sql` は、ログインした利用者に必要な権限だけを付ける（プロジェクト作成時の「Grant API access to new tables automatically」はオフにしておく）。
 
 ## 確認
 
